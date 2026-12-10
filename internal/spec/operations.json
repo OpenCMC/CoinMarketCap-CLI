@@ -1,7 +1,7 @@
 {
   "source": "https://coinmarketcap.com/api/documentation/openapi.json",
   "spec_version": "3.0.3",
-  "sha256": "177fcc4163e8c24ec461bb3c358139a4740125c3988b872982331e4e8a1632ae",
+  "sha256": "e5614cce42892b9e7606422ed4268c9aa229e71a41cbe7987825148935e0c6d3",
   "operations": [
     {
       "operation_id": "getV1AltcoinSeasonIndexHistorical",
@@ -4494,6 +4494,7 @@
           "type": "string",
           "required": true,
           "enum": [
+            "1m",
             "15m",
             "1h",
             "4h",
@@ -4523,6 +4524,170 @@
           "type": "string",
           "default": "2781",
           "description": "One CoinMarketCap currency ID to return prices, volume and market cap in."
+        }
+      ]
+    },
+    {
+      "operation_id": "getV5CryptocurrencyTokenUnlocksAllocations",
+      "method": "GET",
+      "path": "/v5/cryptocurrency/token-unlocks/allocations",
+      "summary": "Token Unlock Allocations",
+      "tag": "Cryptocurrency",
+      "keyless": false,
+      "deprecated": false,
+      "params": [
+        {
+          "name": "crypto_id",
+          "type": "string",
+          "description": "One or more comma-separated CoinMarketCap cryptocurrency IDs."
+        },
+        {
+          "name": "crypto_slug",
+          "type": "string",
+          "description": "Alternatively pass one or more comma-separated cryptocurrency slugs."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "description": "Alternatively pass one or more comma-separated cryptocurrency symbols."
+        },
+        {
+          "name": "skip_invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Pass `true` to skip identifiers that don't exist or have no token unlock schedule, and still return the valid ones."
+        }
+      ]
+    },
+    {
+      "operation_id": "getV5CryptocurrencyTokenUnlocksLatest",
+      "method": "GET",
+      "path": "/v5/cryptocurrency/token-unlocks/latest",
+      "summary": "Token Unlocks Latest",
+      "tag": "Cryptocurrency",
+      "keyless": false,
+      "deprecated": false,
+      "params": [
+        {
+          "name": "crypto_id",
+          "type": "string",
+          "description": "One or more comma-separated CoinMarketCap cryptocurrency IDs."
+        },
+        {
+          "name": "crypto_slug",
+          "type": "string",
+          "description": "Alternatively pass one or more comma-separated cryptocurrency slugs."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "description": "Alternatively pass one or more comma-separated cryptocurrency symbols."
+        },
+        {
+          "name": "skip_invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Pass `true` to skip identifiers that don't exist or have no token unlock schedule, and still return the valid ones."
+        },
+        {
+          "name": "include_small_unlocks",
+          "type": "boolean",
+          "default": "false",
+          "description": "Pass `true` to make `next_unlock` the coin's very next unlock, small or not."
+        },
+        {
+          "name": "convert",
+          "type": "string",
+          "default": "USD",
+          "description": "Optionally calculate prices and values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols."
+        },
+        {
+          "name": "convert_id",
+          "type": "string",
+          "description": "Same as `convert`, but by CoinMarketCap currency ID instead of symbol."
+        }
+      ]
+    },
+    {
+      "operation_id": "getV5CryptocurrencyTokenUnlocksList",
+      "method": "GET",
+      "path": "/v5/cryptocurrency/token-unlocks/list",
+      "summary": "Token Unlocks List",
+      "tag": "Cryptocurrency",
+      "keyless": false,
+      "deprecated": false,
+      "params": [
+        {
+          "name": "crypto_id",
+          "type": "string",
+          "description": "Optionally filter to one or more comma-separated CoinMarketCap cryptocurrency IDs."
+        },
+        {
+          "name": "crypto_slug",
+          "type": "string",
+          "description": "Alternatively filter by comma-separated cryptocurrency slugs."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "description": "Alternatively filter by comma-separated cryptocurrency symbols."
+        },
+        {
+          "name": "skip_invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Pass `true` to skip identifiers that don't exist or have no token unlock schedule, and still return the valid ones."
+        },
+        {
+          "name": "include_small_unlocks",
+          "type": "boolean",
+          "default": "false",
+          "description": "Pass `true` to include coins whose next unlock is a small unlock and coins with no upcoming unlock."
+        },
+        {
+          "name": "sort",
+          "type": "string",
+          "enum": [
+            "next_unlock_date",
+            "unlocked_percentage",
+            "next_unlock_amount_percentage",
+            "cmc_rank"
+          ],
+          "default": "next_unlock_date",
+          "description": "Field to sort the list by."
+        },
+        {
+          "name": "sort_dir",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "asc",
+          "description": "Direction to order against the `sort` field."
+        },
+        {
+          "name": "start",
+          "type": "integer",
+          "default": "1",
+          "description": "Optionally offset the start (1-based index) of the paginated list of items to return."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "default": "100",
+          "description": "Optionally specify the number of results to return."
+        },
+        {
+          "name": "convert",
+          "type": "string",
+          "default": "USD",
+          "description": "Optionally calculate prices and values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols."
+        },
+        {
+          "name": "convert_id",
+          "type": "string",
+          "description": "Same as `convert`, but by CoinMarketCap currency ID instead of symbol."
         }
       ]
     },
