@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// CurrencySymbol returns the display symbol for a supported quote currency code.
+// currencySymbols maps lowercase quote currency codes to display symbols.
 var currencySymbols = map[string]string{
 	"usd": "$", "aed": "د.إ", "ars": "ARS$", "aud": "A$",
 	"bdt": "৳", "bhd": "BD", "bmd": "BD$", "brl": "R$",
@@ -25,8 +25,10 @@ var currencySymbols = map[string]string{
 	"dot": "DOT ", "sats": "sats ",
 }
 
+// CurrencySymbol returns the display symbol for a quote currency code in any
+// case, or the uppercase code and a space when it has no symbol.
 func CurrencySymbol(vs string) string {
-	if s, ok := currencySymbols[vs]; ok {
+	if s, ok := currencySymbols[strings.ToLower(vs)]; ok {
 		return s
 	}
 	return strings.ToUpper(vs) + " "
