@@ -177,6 +177,9 @@ func resolveMonitorIDs(ctx context.Context, client *api.Client, idStr, slugStr, 
 	}
 }
 
+// defaultRunMonitorLoop polls until ctx is cancelled. The first poll must
+// succeed; after that a failed poll is reported on stderr and the next one runs
+// on schedule, unless the error would only repeat (bad key, plan or input).
 func defaultRunMonitorLoop(ctx context.Context, interval time.Duration, poll func(context.Context) error) error {
 	if err := poll(ctx); err != nil {
 		return err
@@ -190,11 +193,33 @@ func defaultRunMonitorLoop(ctx context.Context, interval time.Duration, poll fun
 		case <-ctx.Done():
 			return nil
 		case <-ticker.C:
-			if err := poll(ctx); err != nil {
+			err := poll(ctx)
+			switch {
+			case err == nil:
+			case ctx.Err() != nil:
+				return nil // interrupted mid-poll
+			case isPermanentPollError(err):
 				return err
+			default:
+				warnf("Warning: poll failed, retrying in %s: %v\n", interval, err)
 			}
 		}
 	}
+}
+
+func isPermanentPollError(err error) bool {
+	for _, target := range []error{
+		api.ErrInvalidAPIKey,
+		api.ErrPlanRestricted,
+		api.ErrKeyRequired,
+		api.ErrInvalidInput,
+		api.ErrAssetNotFound,
+	} {
+		if errors.Is(err, target) {
+			return true
+		}
+	}
+	return false
 }
 
 func buildMonitorRows(quotes map[string]api.QuoteCoin, convert string) []monitorRow {

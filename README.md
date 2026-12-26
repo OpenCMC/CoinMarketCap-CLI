@@ -225,7 +225,7 @@ cmc price --id 1 --dry-run -o json > price.json 2> price.log
 
 ## Terminal UI
 
-`cmc monitor` polls latest quotes on a fixed interval. It is polling, not streaming.
+`cmc monitor` polls latest quotes on a fixed interval. It is polling, not streaming. Once the first poll succeeds, a temporary failure (network error, rate limit, server error) prints a warning to stderr and polling continues.
 
 ```sh
 cmc monitor --id 1,1027 --interval 60s
