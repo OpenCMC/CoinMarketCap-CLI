@@ -30,7 +30,8 @@ type openAPI struct {
 	Info    struct {
 		Version string `json:"version"`
 	} `json:"info"`
-	Paths map[string]map[string]json.RawMessage `json:"paths"`
+	Servers []server                              `json:"servers"`
+	Paths   map[string]map[string]json.RawMessage `json:"paths"`
 }
 
 type operation struct {
@@ -42,6 +43,11 @@ type operation struct {
 	Keyless     bool        `json:"x-keyless"`
 	Parameters  []parameter `json:"parameters"`
 	RequestBody *struct{}   `json:"requestBody"`
+	Servers     []server    `json:"servers"`
+}
+
+type server struct {
+	URL string `json:"url"`
 }
 
 type parameter struct {
@@ -90,6 +96,9 @@ func run(specRef, keylessRef, out string) error {
 			if err := json.Unmarshal(rawOp, &op); err != nil {
 				return fmt.Errorf("%s %s: %w", strings.ToUpper(method), path, err)
 			}
+			if onOtherHost(doc.Servers, op.Servers) {
+				continue
+			}
 			index.Operations = append(index.Operations, convert(method, path, op))
 		}
 	}
@@ -112,6 +121,19 @@ func run(specRef, keylessRef, out string) error {
 		return err
 	}
 	return os.WriteFile(out, append(data, '\n'), 0o644)
+}
+
+// onOtherHost reports whether an operation names its own server. The CLI sends
+// every request to the Pro API, so it can't call those (CMC AI chat).
+func onOtherHost(doc, op []server) bool {
+	for _, s := range op {
+		for _, d := range doc {
+			if strings.TrimRight(s.URL, "/") == strings.TrimRight(d.URL, "/") {
+				return false
+			}
+		}
+	}
+	return len(op) > 0
 }
 
 func convert(method, path string, op operation) spec.Operation {

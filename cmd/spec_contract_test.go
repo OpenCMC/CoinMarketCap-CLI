@@ -25,6 +25,7 @@ func TestSpecContract_CommandEndpointsAreInSpec(t *testing.T) {
 // Commands still on endpoints the spec files under Deprecated. Moving a
 // command off one means deleting it here; a new entry fails the test.
 var knownDeprecatedCommandEndpoints = []string{
+	"/v1/blockchain/statistics/latest",       // price --with-chain-stats
 	"/v1/cryptocurrency/market-pairs/latest", // pairs
 	"/v1/cryptocurrency/quotes/historical",   // history
 	"/v2/cryptocurrency/ohlcv/historical",    // history --ohlc

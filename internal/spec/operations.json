@@ -1,7 +1,7 @@
 {
   "source": "https://coinmarketcap.com/api/documentation/openapi.json",
   "spec_version": "3.0.3",
-  "sha256": "e5614cce42892b9e7606422ed4268c9aa229e71a41cbe7987825148935e0c6d3",
+  "sha256": "323a2579f510aea85dcab01b25159a8df49d8a84014d09f218fa59f4c46be15a",
   "operations": [
     {
       "operation_id": "getV1AltcoinSeasonIndexHistorical",
@@ -38,10 +38,10 @@
       "operation_id": "getV1BlockchainStatisticsLatest",
       "method": "GET",
       "path": "/v1/blockchain/statistics/latest",
-      "summary": "Statistics Latest",
-      "tag": "Crypto Others",
+      "summary": "Statistics Latest v1 (deprecated)",
+      "tag": "Deprecated",
       "keyless": false,
-      "deprecated": false,
+      "deprecated": true,
       "params": [
         {
           "name": "id",
@@ -2688,7 +2688,7 @@
       "operation_id": "getV1ToolsPostman",
       "method": "GET",
       "path": "/v1/tools/postman",
-      "summary": "Postman Conversion v1",
+      "summary": "Postman Collection",
       "tag": "Tools",
       "keyless": false,
       "deprecated": false
@@ -3281,7 +3281,6 @@
         {
           "name": "convert",
           "type": "string",
-          "default": "USD",
           "description": "Optionally calculate price in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols."
         },
         {
@@ -3336,7 +3335,7 @@
       "operation_id": "getV2ToolsPriceconversion",
       "method": "GET",
       "path": "/v2/tools/price-conversion",
-      "summary": "Price Conversion v2",
+      "summary": "Price Conversion",
       "tag": "Tools",
       "keyless": true,
       "deprecated": false,
@@ -3740,238 +3739,6 @@
       "deprecated": false
     },
     {
-      "operation_id": "getListingsInfo",
-      "method": "GET",
-      "path": "/v4/dex/listings/info",
-      "summary": "DEX Metadata",
-      "tag": "Deprecated",
-      "keyless": false,
-      "deprecated": true,
-      "params": [
-        {
-          "name": "id",
-          "type": "string",
-          "description": "One or more comma-separated CoinMarketCap cryptocurrency exchange ids."
-        },
-        {
-          "name": "aux",
-          "type": "string",
-          "description": "Default:`\"\"` Valid values: `\"urls\"` `\"logo\"` `\"description\"` `\"date_launched\"` `\"notice\"` Optionally specify a comma-separated list of supplemental data fields to return."
-        }
-      ]
-    },
-    {
-      "operation_id": "getLatestListings",
-      "method": "GET",
-      "path": "/v4/dex/listings/quotes",
-      "summary": "DEX Listings Latest",
-      "tag": "Deprecated",
-      "keyless": false,
-      "deprecated": true,
-      "params": [
-        {
-          "name": "start",
-          "type": "string",
-          "default": "1",
-          "description": "Optionally offset the start (1-based index) of the paginated list of items to return."
-        },
-        {
-          "name": "limit",
-          "type": "string",
-          "default": "50",
-          "description": "Optionally specify the number of results to return."
-        },
-        {
-          "name": "sort",
-          "type": "string",
-          "default": "volume_24h",
-          "description": "Default:`\"volume_24h\"` Valid values: `\"name\"` `\"volume_24h\"` `\"market_share\"` `\"num_markets\"` What field to sort the list of exchanges by."
-        },
-        {
-          "name": "sort_dir",
-          "type": "string",
-          "default": "desc",
-          "description": "Default:`\"desc\"` Valid values: `\"desc\"` `\"asc\"` The direction in which to order exchanges against the specified sort."
-        },
-        {
-          "name": "type",
-          "type": "string",
-          "default": "all",
-          "description": "Default:`\"all\"` Valid values: `\"all\"` `\"orderbook\"` `\"swap\"` `\"aggregator\"` The category for this exchange."
-        },
-        {
-          "name": "aux",
-          "type": "string",
-          "description": "Default:`\"\"` Valid values: `\"date_launched\"` Optionally specify a comma-separated list of supplemental data fields to return."
-        },
-        {
-          "name": "convert_id",
-          "type": "string",
-          "description": "Optionally calculate market quotes in up to 30 currencies at once by passing a comma-separated list of cryptocurrency or fiat currency IDs."
-        }
-      ]
-    },
-    {
-      "operation_id": "getNetworks",
-      "method": "GET",
-      "path": "/v4/dex/networks/list",
-      "summary": "CoinMarketCap ID Map",
-      "tag": "Deprecated",
-      "keyless": false,
-      "deprecated": true,
-      "params": [
-        {
-          "name": "start",
-          "type": "string",
-          "default": "1",
-          "description": "Optionally offset the start (1-based index) of the paginated list of items to return."
-        },
-        {
-          "name": "limit",
-          "type": "string",
-          "default": "50",
-          "description": "Optionally specify the number of results to return."
-        },
-        {
-          "name": "sort",
-          "type": "string",
-          "default": "id",
-          "description": "Default:`\"id\"` Valid values: `\"id\"` `\"name\"` What field to sort the list of networks by."
-        },
-        {
-          "name": "sort_dir",
-          "type": "string",
-          "default": "desc",
-          "description": "Default:`\"desc\"` Valid values: `\"desc\"` `\"asc\"` The direction in which to order networks against the specified sort."
-        },
-        {
-          "name": "aux",
-          "type": "string",
-          "description": "Default:`\"\"` Valid values: `\"alternativeName\"` `\"cryptocurrencyId\"` `\"cryptocurrenySlug\"` `\"wrappedTokenId\"` `\"wrappedTokenSlug\"` `\"tokenExplorerUrl\"` `\"poolExplorerUrl\"` `\"transactionHashUrl\"` Optionally specify a comma-separated list of supplemental data fields to return."
-        }
-      ]
-    },
-    {
-      "operation_id": "getPairsHistoricalOHLCV",
-      "method": "GET",
-      "path": "/v4/dex/pairs/ohlcv/historical",
-      "summary": "OHLCV Historical",
-      "tag": "Deprecated",
-      "keyless": false,
-      "deprecated": true,
-      "params": [
-        {
-          "name": "contract_address",
-          "type": "string",
-          "description": "One contract address."
-        },
-        {
-          "name": "network_id",
-          "type": "string",
-          "description": "One or more CoinMarketCap cryptocurrency network ids"
-        },
-        {
-          "name": "network_slug",
-          "type": "string",
-          "description": "Alternatively, one network names in URL friendly shorthand \"slug\" format (all lowercase, spaces replaced with hyphens)."
-        },
-        {
-          "name": "time_period",
-          "type": "string",
-          "default": "daily",
-          "description": "Default:`\"daily\"` Valid values: `\"daily\"` `\"hourly\"` `\"1m\"` `\"5m\"` `\"15m\"` `\"4h\"` Time period to return OHLCV data for."
-        },
-        {
-          "name": "time_start",
-          "type": "string",
-          "description": "Timestamp (Unix or ISO 8601) to start returning OHLCV time periods for."
-        },
-        {
-          "name": "time_end",
-          "type": "string",
-          "description": "Timestamp (Unix or ISO 8601) to stop returning OHLCV time periods for (inclusive)."
-        },
-        {
-          "name": "count",
-          "type": "string",
-          "default": "10",
-          "description": "Optionally limit the number of time periods to return results for."
-        },
-        {
-          "name": "interval",
-          "type": "string",
-          "default": "daily",
-          "description": "Default:`\"daily\"` Valid values: `\"1m\"` `\"5m\"` `\"15m\"` `\"30m\"` `\"1h\"` `\"4h\"` `\"8h\"` `\"12h\"` `\"daily\"` `\"weekly\"` `\"monthly\"` Optionally adjust the interval that \"time_period\" is sampled."
-        },
-        {
-          "name": "aux",
-          "type": "string",
-          "description": "Default:`\"\"` Valid values: `\"pool_created\"` `\"percent_pooled_base_asset\"` `\"num_transactions_24h\"` `\"pool_base_asset\"` `\"pool_quote_asset\"` `\"24h_volume_quote_asset\"` `\"total_supply_quote_asset\"` `\"total_supply_base_asset\"` `\"holders\"` `\"buy_tax\"` `\"sell_tax\"` `\"security_scan\"` `\"24h_no_of_buys\"` `\"24h_no_of_sells\"` `\"24h_buy_volume\"` `\"24h_sell_volume\"` Optionally specify a comma-separated list of supplemental data fields to return."
-        },
-        {
-          "name": "convert_id",
-          "type": "string",
-          "description": "Optionally calculate market quotes by CoinMarketCap ID instead of symbol."
-        },
-        {
-          "name": "skip_invalid",
-          "type": "string",
-          "description": "Pass true to relax request validation rules."
-        },
-        {
-          "name": "reverse_order",
-          "type": "string",
-          "description": "Pass true to invert the order of a spot pair."
-        }
-      ]
-    },
-    {
-      "operation_id": "getPairsLatestOHLCV",
-      "method": "GET",
-      "path": "/v4/dex/pairs/ohlcv/latest",
-      "summary": "OHLCV Latest",
-      "tag": "Deprecated",
-      "keyless": false,
-      "deprecated": true,
-      "params": [
-        {
-          "name": "contract_address",
-          "type": "string",
-          "description": "One or more comma-separated contract addresses."
-        },
-        {
-          "name": "network_id",
-          "type": "string",
-          "description": "One or more CoinMarketCap cryptocurrency network ids"
-        },
-        {
-          "name": "network_slug",
-          "type": "string",
-          "description": "Alternatively, one network names in URL friendly shorthand \"slug\" format (all lowercase, spaces replaced with hyphens)."
-        },
-        {
-          "name": "aux",
-          "type": "string",
-          "description": "Default:`\"\"` Valid values: `\"pool_created\"` `\"percent_pooled_base_asset\"` `\"num_transactions_24h\"` `\"pool_base_asset\"` `\"pool_quote_asset\"` `\"24h_volume_quote_asset\"` `\"total_supply_quote_asset\"` `\"total_supply_base_asset\"` `\"holders\"` `\"buy_tax\"` `\"sell_tax\"` `\"security_scan\"` `\"24h_no_of_buys\"` `\"24h_no_of_sells\"` `\"24h_buy_volume\"` `\"24h_sell_volume\"` Optionally specify a comma-separated list of supplemental data fields to return."
-        },
-        {
-          "name": "convert_id",
-          "type": "string",
-          "description": "Optionally calculate market quotes by CoinMarketCap ID instead of symbol."
-        },
-        {
-          "name": "skip_invalid",
-          "type": "string",
-          "description": "Pass true to relax request validation rules."
-        },
-        {
-          "name": "reverse_order",
-          "type": "string",
-          "description": "Pass true to invert the order of a spot pair."
-        }
-      ]
-    },
-    {
       "operation_id": "getLatestPairsQuotes",
       "method": "GET",
       "path": "/v4/dex/pairs/quotes/latest",
@@ -4013,54 +3780,6 @@
         {
           "name": "reverse_order",
           "type": "string",
-          "description": "Pass true to invert the order of a spot pair."
-        }
-      ]
-    },
-    {
-      "operation_id": "getPairsLatestTrade",
-      "method": "GET",
-      "path": "/v4/dex/pairs/trade/latest",
-      "summary": "Trades Latest",
-      "tag": "Deprecated",
-      "keyless": false,
-      "deprecated": true,
-      "params": [
-        {
-          "name": "contract_address",
-          "type": "string",
-          "description": "One or more comma-separated contract addresses."
-        },
-        {
-          "name": "network_id",
-          "type": "string",
-          "description": "One CoinMarketCap cryptocurrency network id."
-        },
-        {
-          "name": "network_slug",
-          "type": "string",
-          "description": "Alternatively, one network names in URL friendly shorthand \"slug\" format (all lowercase, spaces replaced with hyphens)."
-        },
-        {
-          "name": "aux",
-          "type": "string",
-          "description": "Default:`\"\"` Valid values: `\"transaction_hash\"` `\"blockchain_explorer_link\"` Optionally specify a comma-separated list of supplemental data fields to return."
-        },
-        {
-          "name": "convert_id",
-          "type": "string",
-          "description": "Optionally calculate market quotes in up to 30 currencies at once by passing a comma-separated list of cryptocurrency or fiat currency IDs."
-        },
-        {
-          "name": "skip_invalid",
-          "type": "string",
-          "default": "true",
-          "description": "Pass true to relax request validation rules."
-        },
-        {
-          "name": "reverse_order",
-          "type": "string",
-          "default": "false",
           "description": "Pass true to invert the order of a spot pair."
         }
       ]
@@ -4208,6 +3927,38 @@
           "name": "convert_id",
           "type": "string",
           "description": "Optionally calculate market quotes by CoinMarketCap ID instead of symbol."
+        }
+      ]
+    },
+    {
+      "operation_id": "getV5BlockchainStatisticsLatest",
+      "method": "GET",
+      "path": "/v5/blockchain/statistics/latest",
+      "summary": "Blockchain Statistics Latest",
+      "tag": "Crypto Others",
+      "keyless": false,
+      "deprecated": false,
+      "params": [
+        {
+          "name": "crypto_id",
+          "type": "string",
+          "description": "One or more comma-separated CoinMarketCap IDs of the chains' native coins: `1` (Bitcoin), `2` (Litecoin) and `1027` (Ethereum)."
+        },
+        {
+          "name": "slug",
+          "type": "string",
+          "description": "Alternatively pass one or more comma-separated slugs."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "description": "Alternatively pass one or more comma-separated symbols."
+        },
+        {
+          "name": "skip_invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Pass `true` to skip identifiers that don't exist or aren't supported, and still return the valid ones."
         }
       ]
     },
@@ -4460,7 +4211,6 @@
         {
           "name": "convert",
           "type": "string",
-          "default": "USD",
           "description": "Optionally calculate market quotes in multiple currencies at once by passing a comma-separated list of cryptocurrency or fiat currency symbols."
         },
         {
@@ -4560,6 +4310,70 @@
       ]
     },
     {
+      "operation_id": "getV5CryptocurrencyTokenUnlocksEvents",
+      "method": "GET",
+      "path": "/v5/cryptocurrency/token-unlocks/events",
+      "summary": "Token Unlock Events",
+      "tag": "Cryptocurrency",
+      "keyless": false,
+      "deprecated": false,
+      "params": [
+        {
+          "name": "crypto_id",
+          "type": "string",
+          "description": "One CoinMarketCap cryptocurrency ID."
+        },
+        {
+          "name": "crypto_slug",
+          "type": "string",
+          "description": "Alternatively pass one cryptocurrency slug."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "description": "Alternatively pass one cryptocurrency symbol."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "enum": [
+            "upcoming",
+            "past"
+          ],
+          "default": "upcoming",
+          "description": "`upcoming` returns unlocks from now on, soonest first."
+        },
+        {
+          "name": "include_small_unlocks",
+          "type": "boolean",
+          "default": "false",
+          "description": "Pass `true` to include small unlocks."
+        },
+        {
+          "name": "start",
+          "type": "integer",
+          "default": "1",
+          "description": "Optionally offset the start (1-based index) of the paginated list of items to return."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "default": "100",
+          "description": "Optionally specify the number of results to return."
+        },
+        {
+          "name": "convert",
+          "type": "string",
+          "description": "Optionally calculate values in several fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols: up to 120, or up to 3 with `type=past`."
+        },
+        {
+          "name": "convert_id",
+          "type": "string",
+          "description": "Same as `convert`, but by CoinMarketCap currency ID instead of symbol, with the same limits."
+        }
+      ]
+    },
+    {
       "operation_id": "getV5CryptocurrencyTokenUnlocksLatest",
       "method": "GET",
       "path": "/v5/cryptocurrency/token-unlocks/latest",
@@ -4598,7 +4412,6 @@
         {
           "name": "convert",
           "type": "string",
-          "default": "USD",
           "description": "Optionally calculate prices and values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols."
         },
         {
@@ -4681,13 +4494,236 @@
         {
           "name": "convert",
           "type": "string",
-          "default": "USD",
           "description": "Optionally calculate prices and values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols."
         },
         {
           "name": "convert_id",
           "type": "string",
           "description": "Same as `convert`, but by CoinMarketCap currency ID instead of symbol."
+        }
+      ]
+    },
+    {
+      "operation_id": "getV5CryptocurrencyTokenUnlocksSchedule",
+      "method": "GET",
+      "path": "/v5/cryptocurrency/token-unlocks/schedule",
+      "summary": "Token Unlock Schedule",
+      "tag": "Cryptocurrency",
+      "keyless": false,
+      "deprecated": false,
+      "params": [
+        {
+          "name": "crypto_id",
+          "type": "string",
+          "description": "One CoinMarketCap cryptocurrency ID."
+        },
+        {
+          "name": "crypto_slug",
+          "type": "string",
+          "description": "Alternatively pass one cryptocurrency slug."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "description": "Alternatively pass one cryptocurrency symbol."
+        },
+        {
+          "name": "time_start",
+          "type": "string",
+          "description": "Start of the range, inclusive, as ISO 8601 or `YYYY-MM-DD`."
+        },
+        {
+          "name": "time_end",
+          "type": "string",
+          "description": "End of the range, inclusive, as ISO 8601 or `YYYY-MM-DD`."
+        },
+        {
+          "name": "interval",
+          "type": "string",
+          "enum": [
+            "1w",
+            "1d"
+          ],
+          "default": "1w",
+          "description": "Time between points."
+        }
+      ]
+    },
+    {
+      "operation_id": "getV5DerivativesLiquidationsMapCryptocurrencyList",
+      "method": "GET",
+      "path": "/v5/derivatives/liquidations-map/cryptocurrency/list",
+      "summary": "Liquidation Map Cryptocurrency List",
+      "tag": "Derivatives",
+      "keyless": true,
+      "deprecated": false,
+      "params": [
+        {
+          "name": "crypto_id",
+          "type": "string",
+          "description": "Optionally filter by one or more comma-separated CoinMarketCap cryptocurrency IDs."
+        },
+        {
+          "name": "crypto_slug",
+          "type": "string",
+          "description": "Alternatively filter by comma-separated cryptocurrency slugs."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "description": "Alternatively filter by comma-separated cryptocurrency symbols."
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "enum": [
+            "exact",
+            "all"
+          ],
+          "default": "all",
+          "description": "`exact` (Hyperliquid) or `all`."
+        },
+        {
+          "name": "skip_invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Pass `true` to skip identifiers that don't exist and still return the valid ones."
+        },
+        {
+          "name": "start",
+          "type": "integer",
+          "default": "1",
+          "description": "Optionally offset the start (1-based index) of the paginated list of items to return."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "default": "100",
+          "description": "Optionally specify the number of results to return."
+        }
+      ]
+    },
+    {
+      "operation_id": "getV5DerivativesLiquidationsMapLatest",
+      "method": "GET",
+      "path": "/v5/derivatives/liquidations-map/latest",
+      "summary": "Liquidation Map Latest",
+      "tag": "Derivatives",
+      "keyless": false,
+      "deprecated": false,
+      "params": [
+        {
+          "name": "crypto_id",
+          "type": "string",
+          "description": "One CoinMarketCap cryptocurrency ID."
+        },
+        {
+          "name": "crypto_slug",
+          "type": "string",
+          "description": "Alternatively pass one cryptocurrency slug."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "description": "Alternatively pass one cryptocurrency symbol."
+        },
+        {
+          "name": "market_id",
+          "type": "string",
+          "description": "One market ID from [/v5/derivatives/liquidations-map/market-pairs/list](/pro-api-reference/derivatives#liquidation-map-market-pairs-list)."
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "enum": [
+            "exact"
+          ],
+          "description": "Pass `exact` (Hyperliquid), the only method available."
+        },
+        {
+          "name": "price_range_percent",
+          "type": "string",
+          "default": "20",
+          "description": "Return the levels whose band midpoint is within this percentage of `mark_price`: a number from 1 to 100, decimals allowed, or `all` for every level."
+        },
+        {
+          "name": "amount_min",
+          "type": "number",
+          "description": "Optionally leave out levels whose `amount` is below this value, in the response currency."
+        },
+        {
+          "name": "convert",
+          "type": "string",
+          "description": "Optionally return prices and amounts in one other fiat or cryptocurrency, by symbol."
+        },
+        {
+          "name": "convert_id",
+          "type": "string",
+          "description": "Same as `convert`, but by CoinMarketCap currency ID instead of symbol."
+        }
+      ]
+    },
+    {
+      "operation_id": "getV5DerivativesLiquidationsMapMarketPairsList",
+      "method": "GET",
+      "path": "/v5/derivatives/liquidations-map/market-pairs/list",
+      "summary": "Liquidation Map Market Pairs List",
+      "tag": "Derivatives",
+      "keyless": true,
+      "deprecated": false,
+      "params": [
+        {
+          "name": "crypto_id",
+          "type": "string",
+          "description": "Optionally filter by one or more comma-separated CoinMarketCap cryptocurrency IDs of the base coin."
+        },
+        {
+          "name": "crypto_slug",
+          "type": "string",
+          "description": "Alternatively filter by comma-separated cryptocurrency slugs of the base coin."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "description": "Alternatively filter by comma-separated cryptocurrency symbols of the base coin."
+        },
+        {
+          "name": "exchange_id",
+          "type": "string",
+          "description": "Optionally filter by one or more comma-separated CoinMarketCap exchange IDs."
+        },
+        {
+          "name": "exchange_slug",
+          "type": "string",
+          "description": "Alternatively filter by comma-separated exchange slugs."
+        },
+        {
+          "name": "method",
+          "type": "string",
+          "enum": [
+            "exact",
+            "all"
+          ],
+          "default": "all",
+          "description": "`exact` (Hyperliquid) or `all`."
+        },
+        {
+          "name": "skip_invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Pass `true` to skip identifiers that don't exist and still return the valid ones."
+        },
+        {
+          "name": "start",
+          "type": "integer",
+          "default": "1",
+          "description": "Optionally offset the start (1-based index) of the paginated list of items to return."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "default": "100",
+          "description": "Optionally specify the number of results to return."
         }
       ]
     },
@@ -4757,7 +4793,6 @@
         {
           "name": "convert",
           "type": "string",
-          "default": "USD",
           "description": "Optionally calculate values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols."
         },
         {
@@ -4828,7 +4863,6 @@
         {
           "name": "convert",
           "type": "string",
-          "default": "USD",
           "description": "Optionally calculate values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols."
         },
         {
@@ -4850,7 +4884,6 @@
         {
           "name": "convert",
           "type": "string",
-          "default": "USD",
           "description": "Optionally calculate values in up to 120 fiat or cryptocurrency conversions at once by passing a comma-separated list of symbols."
         },
         {
@@ -5005,7 +5038,6 @@
         {
           "name": "convert",
           "type": "string",
-          "default": "USD",
           "description": "Optionally calculate market quotes in multiple currencies at once by passing a comma-separated list of cryptocurrency or fiat currency symbols."
         },
         {
