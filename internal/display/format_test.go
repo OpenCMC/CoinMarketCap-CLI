@@ -24,6 +24,25 @@ func TestFormatPrice(t *testing.T) {
 	}
 }
 
+func TestCurrencySymbolIgnoresCase(t *testing.T) {
+	tests := []struct {
+		code   string
+		expect string
+	}{
+		{"usd", "$"},
+		{"USD", "$"},
+		{"Eur", "€"},
+		{"BTC", "₿"},
+		{"xyz", "XYZ "},
+		{"XYZ", "XYZ "},
+	}
+	for _, tt := range tests {
+		assert.Equal(t, tt.expect, CurrencySymbol(tt.code), "code=%q", tt.code)
+	}
+	assert.Equal(t, "$42,000.12", FormatPrice(42000.123, "USD"))
+	assert.Equal(t, "€1.20T", FormatLargeNumber(1200000000000, "EUR"))
+}
+
 func TestFormatPercent(t *testing.T) {
 	assert.Equal(t, "5.25%", FormatPercent(5.25))
 	assert.Equal(t, "-3.10%", FormatPercent(-3.1))
