@@ -3,6 +3,8 @@ package cmd
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 	"testing"
@@ -199,4 +201,68 @@ func splitNonEmpty(s string) []string {
 		}
 	}
 	return result
+}
+
+func TestMonitorLoop_KeepsPollingAfterTransientError(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	polls := 0
+	err := defaultRunMonitorLoop(ctx, time.Millisecond, func(context.Context) error {
+		polls++
+		switch polls {
+		case 2:
+			return errors.New("API error 502: bad gateway")
+		case 3:
+			return &api.RateLimitError{}
+		case 4:
+			cancel()
+		}
+		return nil
+	})
+	require.NoError(t, err)
+	assert.Equal(t, 4, polls)
+}
+
+func TestMonitorLoop_StopsOnPermanentError(t *testing.T) {
+	for _, permanent := range []error{
+		api.ErrInvalidAPIKey,
+		api.ErrPlanRestricted,
+		api.ErrKeyRequired,
+		api.ErrInvalidInput,
+		api.ErrAssetNotFound,
+	} {
+		polls := 0
+		err := defaultRunMonitorLoop(context.Background(), time.Millisecond, func(context.Context) error {
+			polls++
+			if polls == 2 {
+				return fmt.Errorf("wrapped: %w", permanent)
+			}
+			return nil
+		})
+		require.ErrorIs(t, err, permanent)
+		assert.Equal(t, 2, polls)
+	}
+}
+
+func TestMonitorLoop_FirstPollErrorIsReturned(t *testing.T) {
+	first := errors.New("API error 502: bad gateway")
+	err := defaultRunMonitorLoop(context.Background(), time.Millisecond, func(context.Context) error {
+		return first
+	})
+	require.ErrorIs(t, err, first)
+}
+
+func TestMonitorLoop_InterruptDuringPollIsNotAnError(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	polls := 0
+	err := defaultRunMonitorLoop(ctx, time.Millisecond, func(ctx context.Context) error {
+		polls++
+		if polls == 2 {
+			cancel()
+			return fmt.Errorf("request failed: %w", ctx.Err())
+		}
+		return nil
+	})
+	require.NoError(t, err)
 }
