@@ -15,7 +15,11 @@ import (
 const fixtureSpec = `{
   "openapi": "3.1.0",
   "info": {"version": "9.9.9"},
+  "servers": [{"url": "https://api.example.com"}],
   "paths": {
+    "/v3/other-host": {
+      "get": {"operationId": "getOther", "servers": [{"url": "https://other.example.com"}]}
+    },
     "/v2/b": {
       "post": {
         "operationId": "postB",
@@ -31,6 +35,7 @@ const fixtureSpec = `{
         "operationId": "getA",
         "tags": ["Cryptocurrency"],
         "summary": "Get A",
+        "servers": [{"url": "https://api.example.com/"}],
         "x-keyless": true,
         "parameters": [
           {"name": "limit", "in": "query", "required": true, "description": "Max rows. Defaults to 10.", "schema": {"type": "integer", "default": 10}},
@@ -64,7 +69,7 @@ func TestRunBuildsSortedIndex(t *testing.T) {
 
 	assert.Equal(t, "9.9.9", index.SpecVersion)
 	assert.Len(t, index.SHA256, 64)
-	require.Len(t, index.Operations, 2)
+	require.Len(t, index.Operations, 2, "operations on another host are left out")
 
 	a := index.Operations[0]
 	assert.Equal(t, "/v1/a", a.Path, "operations are sorted by path")
